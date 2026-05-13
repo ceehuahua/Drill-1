@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electricity Checker</title>
+<style>
+body {
+    font-family: "Times New Roman";
+    background: linear-gradient(to right, #ffffff, #631919);
+    text-align: center;
+}
+.card {
+    background: white;
+    padding: 20px;
+    width: 260px;
+    margin: auto;
+    margin-top: 100px;
+    border-radius: 12px;
+}
+button {
+    background: #cc0000;
+    color: white;
+    padding: 8px;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>⚡ Electricity Usage</h2>
+    <input type="number" id="usage" placeholder="Enter kWh used"><br><br>
+    <button onclick="checkUsage()">Check</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function checkUsage() {
+    let usage = document.getElementById("usage").value;
+    let resultText = "";
+
+    if (usage <= 100) {
+        resultText = "Lifeline Consumer (low usage, discounted rate)";
+    } else if (usage <= 200) {
+        resultText = "Low Consumption (normal household)";
+    } else if (usage <= 300) {
+        resultText = "Average Consumption";
+    } else if (usage <= 500) {
+        resultText = "High Consumption (a bit heavy usage)";
+    } else {
+        resultText = "Very High Consumption ⚠️";
+    }
+
+    document.getElementById("result").innerHTML = resultText;
+}
+</script>
+
+</body>
+</html>
